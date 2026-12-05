@@ -1,0 +1,398 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+
+    background:
+    radial-gradient(
+      ellipse at 10% 15%,
+      rgba(221, 205, 255, 0.35),
+      transparent 40%
+    ),
+
+    radial-gradient(
+      ellipse at 85% 35%,
+      rgba(222, 195, 255, 0.35),
+      transparent 40%
+    ),
+
+    radial-gradient(
+      ellipse at 55% 90%,
+      rgba(255, 205, 225, 0.40),
+      transparent 45%
+    ),
+
+    linear-gradient(
+      120deg,
+      #ffffff 0%,
+      #faf8ff 45%,
+      #f8f0ff 75%,
+      #fff5f8 100%
+    );
+
+  background-attachment: fixed;
+}
+
+
+/* ========= Navbar ========== */
+.navbar {
+    width: 100%;
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+}
+
+/* ===== Logo ====== */
+.logo {
+    width: 150px;
+    height: 75px;
+    padding: 10px 0px;
+    cursor: pointer;
+}
+
+.logo_image {
+    width: 150px;
+    height: 55px;
+}
+
+/* ====== Navigation Links ======= */
+.nav_links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    list-style: none;
+}
+
+
+/* Navigation Links */
+.nav_links a {
+    position: relative;
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+    font-weight: 600;
+    padding-bottom: 10px;
+}
+
+/* Neon Purple Underline */
+.nav_links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #6124ed,
+        #a855f7,
+        #6124ed,
+        transparent
+    );
+
+    box-shadow:
+        0 0 5px #6124ed,
+        0 0 10px rgba(97, 36, 237, 0.7);
+
+    transform: scaleX(0);
+    transition: transform 0.35s ease;
+}
+
+/* Hover Effect */
+.nav_links a:hover::after {
+    transform: scaleX(1);
+}
+
+/* Hover Effect */
+.nav_links a:hover {
+    color: #6124ed;
+}
+
+/* Active Page Underline */
+.nav_links a.active::after {
+    transform: scaleX(1);
+}
+
+/* Active Link */
+.nav_links a.active {
+    color: #6124ed;
+}
+
+
+/* ===== Search Bar ===== */
+.search_container {
+    width: 250px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #6124ed;
+    border-radius: 25px;
+    background: white;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0px 0px 4px #6124ed;
+    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              box-shadow 0.25s ease;
+}
+
+.search_container:has(.search_button:hover) {
+    border-color: #a855f7;
+    box-shadow: 0 0 4px #a855f7;
+}
+
+.search_container:has(.search_input:hover) {
+    transform: scale(1.05) translateY(0px);
+    box-shadow: 0 0 4px #6124ed;
+}
+
+.search_input {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    padding: 0 10px 0 15px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: black;
+}
+
+.search_input::placeholder {
+    color: #8b98ad;
+    font-size: 14px;
+}
+
+.search_input:not(:placeholder-shown) {
+    font-family: 'Orbitron', sans-serif;
+    color: black;
+}
+
+.search_button {
+    width: 35px;
+    height: 40px;
+    border: none;
+    background: #6124ed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.search_button:hover {
+    background: #a855f7;
+}
+
+/* Sign Up Button */
+.signup_link {
+    text-decoration: none;
+    border-radius: 50%;
+}
+
+.signup_button {
+    font-size: 25px;
+    border: none;
+    outline: none;
+    background: white;
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.signup_button:hover {
+    border: 1px solid #6124ed;
+    box-shadow: 0px 0px 4px #6124ed;
+}
+
+/* ========= Theme Button ========== */
+.theme_button {
+    display: flex;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+    background: transparent;
+    outline: none;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    border: none;
+    isolation: isolate;
+    position: relative;
+}
+
+/* Full circular gradient border */
+.theme_button::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    padding: 3px;
+
+    background: conic-gradient(
+        from 0deg,
+        #0066ff,
+        #00d9ff,
+        #0066ff,
+        #00aaff,
+        #0066ff
+    );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    z-index: -1;
+}
+
+/* Neon glow */
+.theme_button::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    background: #008cff;
+    opacity: 0.45;
+    z-index: -2;
+}
+
+.theme_button:hover {
+    transform: scale(1.12);
+}
+
+.theme_image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.4s ease, opacity 0.3s ease;
+}
+
+/* Smooth theme transition */
+body,
+nav,
+.search_container,
+.search_input,
+.signup_button,
+.nav_links li a {
+    transition: background-color 0.4s ease,
+                color 0.4s ease,
+                border-color 0.4s ease,
+                box-shadow 0.4s ease;
+}
+
+/* ============ DARK THEME ============ */
+body.dark_theme {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(97, 36, 237, 0.30),
+            transparent 65%
+        ),
+        linear-gradient(
+            to bottom,
+            #080817 0%,
+            #0d0b20 35%,
+            #17102e 70%,
+            #241044 100%
+        );
+
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #ffffff;
+}
+
+/* Navbar */
+body.dark_theme nav {
+    background-color: #10172b;
+    box-shadow: 0px 5px 15px rgba(0, 140, 255, 0.2);
+}
+
+/* Navigation links */
+body.dark_theme .nav_links li a {
+    color: #e5eaff;
+}
+
+body.dark_theme .nav_links a::after {
+    background: linear-gradient(
+    90deg,
+    transparent,
+    #00e5ff,
+    #008cff,
+    #00e5ff,
+    transparent
+  );
+
+}
+
+body.dark_theme .nav_links li a:hover,
+body.dark_theme .nav_links li a.active {
+    color: #00c8ff;
+}
+
+/* Search container */
+body.dark_theme .search_container {
+    background-color: #151f38;
+    border-color: #008cff;
+    box-shadow: 0 0 5px #008cff;
+}
+
+/* Search input */
+body.dark_theme .search_input {
+    color: white;
+}
+
+body.dark_theme .search_input::placeholder {
+    color: #9baac5;
+}
+
+body.dark_theme .search_input:not(:placeholder-shown) {
+    color: white;
+}
+
+body.dark_theme .search_container:has(.search_button:hover) {
+    border-color: #00d9ff;
+    box-shadow: 0 0 4px #00d9ff;
+}
+
+body.dark_theme .search_container:has(.search_input:hover) {
+    transform: scale(1.05) translateY(0px);
+    box-shadow: 0 0 4px #00d9ff;
+}
+
+body.dark_theme .search_button:hover {
+    background: #00d9ff;
+}
+
+/* Signup button */
+body.dark_theme .signup_button {
+    background-color: #10172b;
+    color: #ffffff;
+}
+
+/* Hover effects */
+body.dark_theme .signup_button:hover {
+    border: 1px solid #00c8ff;
+    box-shadow: 0 0 8px #00c8ff;
+}
