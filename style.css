@@ -416,3 +416,187 @@ body.dark_theme .signup_button:hover {
 body.dark_theme .hero_section {
     box-shadow: 0 2px 10px #00d9ff;
 }
+
+/* ======== Products Section ======== */
+.products_section {
+    width: 100%;
+    height: fit-content;
+    /* background: red; */
+    padding: 40px 100px;
+}
+
+/* Title / Heading */
+.heading {
+    text-align: center;
+    padding-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.title {
+    display: inline-block;
+    text-align: center;
+    font-size: 25px;
+    font-weight: 500;
+
+    background: linear-gradient(90deg, #00dbde, #fc00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    position: relative;
+}
+
+/* Underline */
+.heading::before {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #6124ed,
+        #a855f7,
+        #6124ed,
+        transparent
+    );
+
+    box-shadow:
+        0 0 5px #6124ed,
+        0 0 10px rgba(97, 36, 237, 0.7);
+
+    transform: scaleX(0);
+    transition: transform 0.35s ease;
+}
+
+/* Show underline on hover */
+.heading::before {
+    transform: scaleX(1);
+}
+
+/* dark theme title / heading */
+body.dark_theme .heading::before {
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #008cff,
+        #00c8ff,
+        #008cff,
+        transparent
+    );
+
+    box-shadow:
+        0 0 5px #008cff,
+        0 0 10px rgba(0, 140, 255, 0.7);
+}
+
+/* ====== Filter Options ======== */
+.filter_options {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 10px 0px;
+}
+
+.filter_by {
+    font-size: 18px;
+    font-weight: 600;
+    display: flex;
+    gap: 7px;
+}
+
+/* Dropdown Button */
+.dropdown-button {
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(90deg, #6124ed, #a855f7);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Button Hover */
+.dropdown-button:hover {
+    box-shadow: 0 0 10px rgba(97, 36, 237, 0.5);
+}
+
+/* Dropdown Content */
+.dropdown-content-brand {
+    display: none;
+    position: absolute;
+    top: 110%;
+    left: 9%;
+    min-width: 200px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    z-index: 1000;
+}
+
+.dropdown-content-price {
+    display: none;
+    position: absolute;
+    top: 110%;
+    left: 22%;
+    min-width: 200px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    z-index: 1000;
+}
+
+/* Dropdown Options */
+.dropdown-content-brand a {
+    display: block;
+    padding: 12px 15px;
+    color: #333;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 550;
+    transition: 0.3s ease;
+}
+
+.dropdown-content-price a {
+    display: block;
+    padding: 12px 15px;
+    color: #333;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 550;
+    transition: 0.3s ease;
+}
+
+/* Option Hover */
+.dropdown-content-brand a:hover {
+    background: #eee5ff;
+    color: #6124ed;
+}
+
+.dropdown-content-price a:hover {
+    background: #eee5ff;
+    color: #6124ed;
+}
+
+/* Show Dropdown */
+.dropdown-content-brand.show {
+    display: block;
+}
+
+.dropdown-content-price.show {
+    display: block;
+}

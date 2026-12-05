@@ -1,3 +1,4 @@
+// ========== Theme Change =========
 const theme_toogle = document.getElementById("theme_toggle");
 const theme_image = document.getElementById("theme_image");
 
@@ -44,3 +45,34 @@ theme_toogle.addEventListener("click", () => {
         applyTheme("dark");
     }
 });
+
+// =========== Filter Options =========
+
+// By Brand Button
+function toggleDropdownBrand() {
+    document.getElementById("dropdown_menu_brand")
+        .classList.toggle("show");
+}
+
+// Close dropdown when clicking outside
+window.onclick = function(event) {
+    if (!event.target.closest(".filter_options")) {
+        document.getElementById("dropdown_menu_brand")
+            .classList.remove("show");
+    }
+};
+
+// By Price Button
+// By Brand
+function toggleDropdownPrice() {
+    document.getElementById("dropdown_menu_price")
+        .classList.toggle("show");
+}
+
+// Close dropdown when clicking outside
+window.onclick = function(event) {
+    if (!event.target.closest(".filter_options")) {
+        document.getElementById("dropdown_menu_price")
+            .classList.remove("show");
+    }
+};
