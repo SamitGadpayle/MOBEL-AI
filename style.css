@@ -656,3 +656,207 @@ body.dark_theme .close-popup {
         transform: scale(1);
     }
 }
+
+/* ========== LAPTOP ========== */
+@media screen and (max-width: 1199px) {
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .nav_links {
+        gap: 20px;
+    }
+
+    .plans_section {
+        padding: 40px 50px;
+    }
+
+    .pricing-container {
+        gap: 18px;
+    }
+
+    .pricing-card {
+        padding: 20px;
+    }
+
+}
+
+/* ========== TABLET ========== */
+@media screen and (max-width: 991px) {
+
+    .navbar {
+        padding: 0 3%;
+    }
+
+    .logo,
+    .logo_image {
+        width: 100px;
+    }
+
+    .nav_links {
+        gap: 12px;
+    }
+
+    .nav_links a {
+        font-size: 13px;
+    }
+
+    .plans_section {
+        padding: 35px 30px;
+    }
+
+    .pricing-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+    .pricing-card.popular {
+        transform: none;
+    }
+
+    .pricing-card.popular:hover {
+        transform: translateY(-10px);
+    }
+
+    .sub_heading1 {
+        font-size: 28px;
+    }
+
+}
+
+/* ========== MOBILE ========== */
+@media screen and (max-width: 767px) {
+
+    /* Navbar */
+    .navbar {
+        height: auto;
+        min-height: 70px;
+        padding: 10px 15px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .logo {
+        width: 100px;
+        height: 50px;
+        padding: 5px 0;
+    }
+
+    .logo_image {
+        width: 100px;
+        height: 40px;
+    }
+
+    .nav_links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding-bottom: 10px;
+    }
+
+    .nav_links a {
+        font-size: 12px;
+    }
+
+    .theme_button {
+        width: 32px;
+        height: 32px;
+    }
+
+    /* Plans Section */
+    .plans_section {
+        padding: 30px 15px;
+    }
+
+    .sub_heading1 {
+        font-size: 23px;
+        letter-spacing: 0.05rem;
+    }
+
+    .sub_heading2 {
+        font-size: 13px;
+    }
+
+    .sub_heading2::before {
+        width: 100%;
+        left: 0;
+    }
+
+    /* Pricing Cards */
+    .pricing-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 35px 0;
+    }
+
+    .pricing-card {
+        padding: 25px 20px;
+    }
+
+    .pricing-card.popular {
+        transform: none;
+    }
+
+    .pricing-card.popular:hover {
+        transform: translateY(-5px);
+    }
+
+    .price {
+        font-size: 35px;
+    }
+
+    /* Popup */
+    .popup-box {
+        width: 90%;
+        max-width: 350px;
+        padding: 25px;
+    }
+
+}
+
+/* ========== SMALL MOBILE ========== */
+@media screen and (max-width: 480px) {
+
+    .navbar {
+        padding: 10px;
+    }
+
+    .nav_links {
+        gap: 10px;
+    }
+
+    .nav_links a {
+        font-size: 11px;
+    }
+
+    .nav_links a i {
+        margin-right: 3px;
+    }
+
+    .plans_section {
+        padding: 25px 12px;
+    }
+
+    .sub_heading1 {
+        font-size: 20px;
+    }
+
+    .sub_heading2 {
+        font-size: 12px;
+    }
+
+    .pricing-card {
+        padding: 20px 15px;
+    }
+
+    .pricing-card h2 {
+        font-size: 25px;
+    }
+
+    .price {
+        font-size: 32px;
+    }
+
+}
