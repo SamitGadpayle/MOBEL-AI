@@ -57,14 +57,14 @@ body {
 
 /* ===== Logo ====== */
 .logo {
-    width: 150px;
+    width: 130px;
     height: 75px;
     padding: 10px 0px;
     cursor: pointer;
 }
 
 .logo_image {
-    width: 150px;
+    width: 130px;
     height: 55px;
 }
 
@@ -132,70 +132,6 @@ body {
 /* Active Link */
 .nav_links a.active {
     color: #6124ed;
-}
-
-
-/* ===== Search Bar ===== */
-.search_container {
-    width: 250px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    border: 1px solid #6124ed;
-    border-radius: 25px;
-    background: white;
-    overflow: hidden;
-    transition: all 0.3s ease-in-out;
-    box-shadow: 0px 0px 4px #6124ed;
-    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
-              box-shadow 0.25s ease;
-}
-
-.search_container:has(.search_button:hover) {
-    border-color: #a855f7;
-    box-shadow: 0 0 4px #a855f7;
-}
-
-.search_container:has(.search_input:hover) {
-    transform: scale(1.05) translateY(0px);
-    box-shadow: 0 0 4px #6124ed;
-}
-
-.search_input {
-    flex: 1;
-    width: 100%;
-    height: 100%;
-    padding: 0 10px 0 15px;
-    border: none;
-    outline: none;
-    background: transparent;
-    font-size: 14px;
-    color: black;
-}
-
-.search_input::placeholder {
-    color: #8b98ad;
-    font-size: 14px;
-}
-
-.search_input:not(:placeholder-shown) {
-    font-family: 'Orbitron', sans-serif;
-    color: black;
-}
-
-.search_button {
-    width: 35px;
-    height: 40px;
-    border: none;
-    background: #6124ed;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-}
-
-.search_button:hover {
-    background: #a855f7;
 }
 
 /* Sign Up Button */
@@ -288,8 +224,6 @@ body {
 /* Smooth theme transition */
 body,
 nav,
-.search_container,
-.search_input,
 .signup_button,
 .nav_links li a {
     transition: background-color 0.4s ease,
@@ -351,40 +285,6 @@ body.dark_theme .nav_links li a.active {
     color: #00c8ff;
 }
 
-/* Search container */
-body.dark_theme .search_container {
-    background-color: #151f38;
-    border-color: #008cff;
-    box-shadow: 0 0 5px #008cff;
-}
-
-/* Search input */
-body.dark_theme .search_input {
-    color: white;
-}
-
-body.dark_theme .search_input::placeholder {
-    color: #9baac5;
-}
-
-body.dark_theme .search_input:not(:placeholder-shown) {
-    color: white;
-}
-
-body.dark_theme .search_container:has(.search_button:hover) {
-    border-color: #00d9ff;
-    box-shadow: 0 0 4px #00d9ff;
-}
-
-body.dark_theme .search_container:has(.search_input:hover) {
-    transform: scale(1.05) translateY(0px);
-    box-shadow: 0 0 4px #00d9ff;
-}
-
-body.dark_theme .search_button:hover {
-    background: #00d9ff;
-}
-
 /* Signup button */
 body.dark_theme .signup_button {
     background-color: #10172b;
@@ -418,7 +318,7 @@ body.dark_theme .hero_section {
 }
 
 /* ======== Products Section ======== */
-.products_section {
+.plans_section {
     width: 100%;
     height: fit-content;
     /* background: red; */
@@ -438,7 +338,7 @@ body.dark_theme .hero_section {
 .title {
     display: inline-block;
     text-align: center;
-    font-size: 25px;
+    font-size: 20px;
     font-weight: 500;
 
     background: linear-gradient(90deg, #00dbde, #fc00ff);
@@ -448,15 +348,33 @@ body.dark_theme .hero_section {
     position: relative;
 }
 
+/* ==== Sub Heading ===== */
+.sub_heading1 {
+    color: black;
+    font-size: 35px;
+    letter-spacing: 0.2rem;
+    padding: 10px 0px;
+    text-align: center;
+    font-weight: 700;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.sub_heading2 {
+    color: gray;
+    font-size: 18px;
+    text-align: center;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    padding-bottom: 10px;
+    position: relative;
+}
+
 /* Underline */
-.heading::before {
+.sub_heading2::before {
     content: "";
     position: absolute;
-
-    left: 0;
+    left: 5%;
     bottom: 0;
-
-    width: 100%;
+    width: 1200px;
     height: 2px;
 
     background: linear-gradient(
@@ -477,12 +395,12 @@ body.dark_theme .hero_section {
 }
 
 /* Show underline on hover */
-.heading::before {
+.sub_heading2::before {
     transform: scaleX(1);
 }
 
-/* dark theme title / heading */
-body.dark_theme .heading::before {
+/* dark theme sub heading 2 */
+body.dark_theme .sub_heading2::before {
     background: linear-gradient(
         90deg,
         transparent,
@@ -495,108 +413,4 @@ body.dark_theme .heading::before {
     box-shadow:
         0 0 5px #008cff,
         0 0 10px rgba(0, 140, 255, 0.7);
-}
-
-/* ====== Filter Options ======== */
-.filter_options {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    padding: 10px 0px;
-}
-
-.filter_by {
-    font-size: 18px;
-    font-weight: 600;
-    display: flex;
-    gap: 7px;
-}
-
-/* Dropdown Button */
-.dropdown-button {
-    padding: 12px 20px;
-    font-size: 16px;
-    font-weight: 600;
-    color: white;
-    background: linear-gradient(90deg, #6124ed, #a855f7);
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-/* Button Hover */
-.dropdown-button:hover {
-    box-shadow: 0 0 10px rgba(97, 36, 237, 0.5);
-}
-
-/* Dropdown Content */
-.dropdown-content-brand {
-    display: none;
-    position: absolute;
-    top: 110%;
-    left: 9%;
-    min-width: 200px;
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
-    overflow: hidden;
-    z-index: 1000;
-}
-
-.dropdown-content-price {
-    display: none;
-    position: absolute;
-    top: 110%;
-    left: 22%;
-    min-width: 200px;
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
-    overflow: hidden;
-    z-index: 1000;
-}
-
-/* Dropdown Options */
-.dropdown-content-brand a {
-    display: block;
-    padding: 12px 15px;
-    color: #333;
-    text-decoration: none;
-    font-size: 17px;
-    font-weight: 550;
-    transition: 0.3s ease;
-}
-
-.dropdown-content-price a {
-    display: block;
-    padding: 12px 15px;
-    color: #333;
-    text-decoration: none;
-    font-size: 17px;
-    font-weight: 550;
-    transition: 0.3s ease;
-}
-
-/* Option Hover */
-.dropdown-content-brand a:hover {
-    background: #eee5ff;
-    color: #6124ed;
-}
-
-.dropdown-content-price a:hover {
-    background: #eee5ff;
-    color: #6124ed;
-}
-
-/* Show Dropdown */
-.dropdown-content-brand.show {
-    display: block;
-}
-
-.dropdown-content-price.show {
-    display: block;
 }
