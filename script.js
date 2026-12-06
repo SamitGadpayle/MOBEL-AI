@@ -76,3 +76,70 @@ window.onclick = function(event) {
             .classList.remove("show");
     }
 };
+
+
+// ======== Free Pop Up Button ========
+const freePopUp = document.getElementById("freePopUp");
+const close1Popup = document.getElementById("close1Popup");
+const freepopup = document.getElementById("freepopup");
+
+// Open popup
+freePopUp.addEventListener("click", () => {
+    freepopup.classList.add("active");
+});
+
+// Close popup
+close1Popup.addEventListener("click", () => {
+    freepopup.classList.remove("active");
+});
+
+// Close when clicking outside
+freepopup.addEventListener("click", (e) => {
+    if (e.target === freepopup) {
+        freepopup.classList.remove("active");
+    }
+});
+
+// ======== Pro Pop Up Button ========
+const proPopUp = document.getElementById("proPopUp");
+const close2Popup = document.getElementById("close2Popup");
+const propopup = document.getElementById("propopup");
+
+// Open popup
+proPopUp.addEventListener("click", () => {
+    propopup.classList.add("active");
+});
+
+// Close popup
+close2Popup.addEventListener("click", () => {
+    propopup.classList.remove("active");
+});
+
+// Close when clicking outside
+propopup.addEventListener("click", (e) => {
+    if (e.target === propopup) {
+        propopup.classList.remove("active");
+    }
+});
+
+// ======== Business Pop Up Button ========
+const busPopUp = document.getElementById("busPopUp");
+const close3Popup = document.getElementById("close3Popup");
+const buspopup = document.getElementById("buspopup");
+
+// Open popup
+busPopUp.addEventListener("click", () => {
+    buspopup.classList.add("active");
+});
+
+// Close popup
+close3Popup.addEventListener("click", () => {
+    buspopup.classList.remove("active");
+});
+
+// Close when clicking outside
+buspopup.addEventListener("click", (e) => {
+    if (e.target === buspopup) {
+        buspopup.classList.remove("active");
+    }
+});
