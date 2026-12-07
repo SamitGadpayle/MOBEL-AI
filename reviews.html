@@ -65,13 +65,13 @@
             <p class="sort_by_text">Sort By : </p>
 
             <!-- All Button -->
-            <button class="all_button" id="all_button">All</button>
+            <button class="all_button active" id="all_button" data-category="all">All</button>
 
             <!-- Product Button -->
-            <button class="product_button" id="product_button">Product</button>
+            <button class="product_button" id="product_button" data-category="product">Product</button>
 
             <!-- Service Button -->
-            <button class="service_button" id="service_button">Service</button>
+            <button class="service_button" id="service_button" data-category="service">Service</button>
         </div>
 
 
@@ -79,7 +79,7 @@
         <div class="review_cards_container">
 
             <!-- ====== Review Card 1 ======= -->
-            <div class="review_card">
+            <div class="review_card" data-category="product">
 
                 <!-- Customer Information -->
                 <div class="review_header">
@@ -129,7 +129,7 @@
             </div>
 
             <!-- ====== Review Card 2 ======= -->
-            <div class="review_card">
+            <div class="review_card" data-category="service">
 
                 <!-- Customer Information -->
                 <div class="review_header">
@@ -164,7 +164,8 @@
                     <h3>An Amazing AI Tool for Productivity!</h3>
 
                     <p>
-                        The platform has made my daily work much easier. I can generate content, find solutions, and complete tasks in less time. The interface is clean, simple, and incredibly easy to use.
+                        The platform has made my daily work much easier. I can generate content, find solutions, and
+                        complete tasks in less time. The interface is clean, simple, and incredibly easy to use.
                     </p>
                 </div>
 
@@ -177,7 +178,7 @@
             </div>
 
             <!-- ====== Review Card 3 ======= -->
-            <div class="review_card">
+            <div class="review_card" data-category="product">
 
                 <!-- Customer Information -->
                 <div class="review_header">
@@ -212,7 +213,8 @@
                     <h3>Saves Time and Effort!</h3>
 
                     <p>
-                        I absolutely love this AI tool! It saves me hours of work by helping me generate creative ideas and high-quality content. It's become an essential part of my workflow.
+                        I absolutely love this AI tool! It saves me hours of work by helping me generate creative ideas
+                        and high-quality content. It's become an essential part of my workflow.
                     </p>
                 </div>
 
@@ -225,7 +227,7 @@
             </div>
 
             <!-- ====== Review Card 4 ======= -->
-            <div class="review_card">
+            <div class="review_card" data-category="service">
 
                 <!-- Customer Information -->
                 <div class="review_header">
@@ -260,7 +262,8 @@
                     <h3>Powerful AI Features!</h3>
 
                     <p>
-                        One of the best AI platforms I've used so far. The tools are powerful, responses are helpful, and everything works smoothly. Highly recommended for anyone looking to improve productivity.
+                        One of the best AI platforms I've used so far. The tools are powerful, responses are helpful,
+                        and everything works smoothly. Highly recommended for anyone looking to improve productivity.
                     </p>
                 </div>
 
@@ -273,7 +276,7 @@
             </div>
 
             <!-- ====== Review Card 5 ======= -->
-            <div class="review_card">
+            <div class="review_card" data-category="product">
 
                 <!-- Customer Information -->
                 <div class="review_header">
@@ -308,7 +311,8 @@
                     <h3>Beginner Friendly!</h3>
 
                     <p>
-                        As a beginner, I was looking for an AI platform that was easy to understand and use. This website exceeded my expectations. It helps me with learning, writing, and generating new ideas.
+                        As a beginner, I was looking for an AI platform that was easy to understand and use. This
+                        website exceeded my expectations. It helps me with learning, writing, and generating new ideas.
                     </p>
                 </div>
 
@@ -321,7 +325,7 @@
             </div>
 
             <!-- ====== Review Card 6 ======= -->
-            <div class="review_card">
+            <div class="review_card" data-category="service">
 
                 <!-- Customer Information -->
                 <div class="review_header">
@@ -356,7 +360,9 @@
                     <h3>Worth Using Every Day!</h3>
 
                     <p>
-                        This platform offers an impressive collection of AI-powered tools in one place. I especially like its smooth interface and useful features. It has significantly improved the way I manage my daily projects.
+                        This platform offers an impressive collection of AI-powered tools in one place. I especially
+                        like its smooth interface and useful features. It has significantly improved the way I manage my
+                        daily projects.
                     </p>
                 </div>
 
@@ -370,12 +376,47 @@
 
         </div>
 
+        <!-- ===== API REVIEW CONTAINER ===== -->
+        <div class="api_review_section">
+
+            <div class="api_review_header">
+                <h2>Community Reviews</h2>
+                <p>What users think about this AI tool</p>
+            </div>
+
+            <!-- Carousel Container -->
+            <div class="api_carousel_wrapper">
+
+                <div class="api_review_box" id="apiReviewBox">
+                    <!-- Review cards generated by JavaScript -->
+                </div>
+
+            </div>
+
+            <!-- Carousel Controls -->
+            <div class="api_carousel_controls">
+
+                <button class="api_prev_btn" id="apiPrev">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <div class="api_carousel_dots" id="apiDots"></div>
+
+                <button class="api_next_btn" id="apiNext">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+            </div>
+        </div>
+
 
     </section>
     <!-- ===== Reviews Section Ends ======= -->
 
     <!-- ======== Javascript Link ======= -->
     <script src="script.js"></script>
+    <script src="reviewAPI.js"></script>
+    <script src="review.js"></script>
 
 </body>
 

@@ -761,120 +761,110 @@ body.dark_theme .sort_by_text {
 .all_button {
     padding: 8px 30px;
     border-radius: 25px;
-    border: none;
+    border: 2px solid #8757ef;
     outline: none;
-    color: white;
+    color: black;
     font-size: 16px;
     font-weight: 600;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-     background: linear-gradient(
-        90deg,
-        #7546ed,
-        #a34df0
-    );
-
+    background: transparent;
     cursor: pointer;
     transition: 0.3s ease-in-out;
 }
 
-.all_button:hover {
+.all_button .active {
     background: linear-gradient(
         90deg,
         #7546ed,
         #8736d5
     );
+}
+
+.all_button:hover {
     box-shadow: 0 0px 20px rgba(117, 70, 237, 0.5);
     outline: 2px solid whitesmoke;
     transform: translateY(-2px);
 }
 
 body.dark_theme .all_button {
-    background: linear-gradient(90deg, #00aaff,  #00e5ff);
+    background: transparent;
+    border: 2px solid #00d9ff;
+    color: white;
 }
 
 body.dark_theme .all_button:hover {
-    background: linear-gradient(90deg, #00aaff,  #00e5ff);
     box-shadow: 0 0px 20px #00c8ff;
+    outline: none;
+}
+
+body.dark_theme .all_button .active {
+    background: linear-gradient(90deg, #00aaff,  #00e5ff);
 }
 
 /* === Product Button === */
 .product_button {
     padding: 8px 30px;
     border-radius: 25px;
-    border: none;
+    border: 2px solid #8757ef;
     outline: none;
-    color: white;
+    color: black;
     font-size: 16px;
     font-weight: 600;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-     background: linear-gradient(
-        90deg,
-        #7546ed,
-        #a34df0
-    );
-
+    background: transparent;
     cursor: pointer;
     transition: 0.3s ease-in-out;
 }
 
 .product_button:hover {
-    background: linear-gradient(
-        90deg,
-        #7546ed,
-        #8736d5
-    );
     box-shadow: 0 0px 20px rgba(117, 70, 237, 0.5);
     outline: 2px solid whitesmoke;
     transform: translateY(-2px);
 }
 
 body.dark_theme .product_button {
-    background: linear-gradient(90deg, #00aaff,  #00e5ff);
+    background: transparent;
+    border: 2px solid #00d9ff;
+    color: white;
 }
 
 body.dark_theme .product_button:hover {
-    background: linear-gradient(90deg, #00aaff,  #00e5ff);
+    /* background: linear-gradient(90deg, #00aaff,  #00e5ff); */
     box-shadow: 0 0px 20px #00c8ff;
+    outline: none;
 }
 
 /* === service Button === */
 .service_button {
     padding: 8px 30px;
     border-radius: 25px;
-    border: none;
+    border: 2px solid #8757ef;
     outline: none;
-    color: white;
+    color: black;
     font-size: 16px;
     font-weight: 600;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-     background: linear-gradient(
-        90deg,
-        #7546ed,
-        #a34df0
-    );
-
+     background: transparent;
     cursor: pointer;
     transition: 0.3s ease-in-out;
 }
 
 .service_button:hover {
-    background: linear-gradient(
-        90deg,
-        #7546ed,
-        #8736d5
-    );
     box-shadow: 0 0px 20px rgba(117, 70, 237, 0.5);
     outline: 2px solid whitesmoke;
     transform: translateY(-2px);
 }
 
 body.dark_theme .service_button {
-    background: linear-gradient(90deg, #00aaff,  #00e5ff);
+    background: transparent;
+    border: 2px solid #00d9ff;
+    color: white;
 }
 
 body.dark_theme .service_button:hover {
-    background: linear-gradient(90deg, #00aaff,  #00e5ff);
+    /* background: linear-gradient(90deg, #00aaff,  #00e5ff); */
     box-shadow: 0 0px 20px #00c8ff;
+    outline: none;
 }
 
 /* ======== Revivew Card Container ========= */
@@ -902,6 +892,10 @@ body.dark_theme .service_button:hover {
 .review_card:hover {
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
     transform: translateY(-2px);
+}
+
+.review_card.hidden {
+    display: none;
 }
 
 /* ===== Review Header ===== */
@@ -1052,6 +1046,194 @@ body.dark_theme .helpful_btn {
 
 body.dark_theme .report_btn {
     color: #9ca3af;
+}
+
+* ===== API REVIEW SECTION ===== */
+
+.api_review_section {
+    width: 100%;
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+    font-family: 'Inter', sans-serif;
+}
+
+.api_review_header {
+    margin-bottom: 25px;
+}
+
+.api_review_header h2 {
+    font-size: 24px;
+    color: #171717;
+    margin-bottom: 8px;
+}
+
+.api_review_header p {
+    font-size: 14px;
+    color: #777;
+}
+
+/* ===== CAROUSEL WRAPPER ===== */
+
+.api_carousel_wrapper {
+    width: 100%;
+    overflow: hidden;
+    padding: 5px 2px 15px;
+}
+
+/* ===== REVIEW BOX ===== */
+
+.api_review_box {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.5s ease-in-out;
+    will-change: transform;
+}
+
+/* ===== REVIEW CARD ===== */
+
+.api_review_card {
+    flex: 0 0 calc((100% - 40px) / 3);
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 22px;
+
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 15px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: 0.3s ease;
+}
+
+.api_review_card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+}
+
+/* ===== REVIEW TOP ===== */
+
+.api_review_top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.api_reviewer_name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #222;
+}
+
+.api_review_date {
+    font-size: 12px;
+    color: #999;
+}
+
+/* ===== STAR RATING ===== */
+
+.api_review_stars {
+    color: #f5a623;
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+/* ===== REVIEW TEXT ===== */
+
+.api_review_text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #555;
+    overflow-wrap: anywhere;
+}
+
+/* ===== CAROUSEL CONTROLS ===== */
+
+.api_carousel_controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 15px;
+}
+
+.api_prev_btn,
+.api_next_btn {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #3157c8;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.api_prev_btn:hover,
+.api_next_btn:hover {
+    background: #203e9c;
+    transform: scale(1.08);
+}
+
+/* ===== DOTS ===== */
+
+.api_carousel_dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.api_dot {
+    width: 8px;
+    height: 8px;
+    border: none;
+    border-radius: 50%;
+    background: #c7c7c7;
+    cursor: pointer;
+    padding: 0;
+    transition: 0.3s ease;
+}
+
+.api_dot.active {
+    width: 22px;
+    border-radius: 10px;
+    background: #3157c8;
+}
+
+/* ===== EMPTY MESSAGE ===== */
+
+.api_empty_message {
+    width: 100%;
+    padding: 25px;
+    text-align: center;
+    color: #777;
+    border: 1px dashed #ccc;
+    border-radius: 12px;
+}
+
+/* ===== DARK THEME ===== */
+
+body.dark_theme .api_review_header h2,
+body.dark_theme .api_reviewer_name {
+    color: #ffffff;
+}
+
+body.dark_theme .api_review_card,
+body.dark_theme .api_empty_message {
+    background: #171b2b;
+    border-color: #30364b;
+}
+
+body.dark_theme .api_review_text {
+    color: #b5b9c8;
+}
+
+body.dark_theme .api_review_date,
+body.dark_theme .api_review_header p {
+    color: #9ba3b8;
 }
 
 /* ============================ Responsive Media Query =================== */

@@ -1,4 +1,5 @@
-// ========== Theme Change =========
+
+// ========== Theme Change ==========
 const theme_toogle = document.getElementById("theme_toggle");
 const theme_image = document.getElementById("theme_image");
 
@@ -8,74 +9,47 @@ const moon_image = "/assets/dark_theme_image.png";
 
 // Apply selected theme
 function applyTheme(theme) {
-    if (theme === 'dark') {
+
+    if (theme === "dark") {
         document.body.classList.add("dark_theme");
 
         theme_image.src = sun_image;
         theme_image.alt = "Dark Theme";
 
-        theme_toogle.setAttribute(
-            "aria-label", "switch to light mode"
-        );
+        theme_toogle.setAttribute("aria-label", "switch to light mode");
+
     } else {
         document.body.classList.remove("dark_theme");
 
         theme_image.src = moon_image;
         theme_image.alt = "Light Theme";
 
-        theme_toogle.setAttribute(
-            "aria-label", "switch to dark mode"
-        );
+        theme_toogle.setAttribute("aria-label", "switch to dark mode");
     }
 
     localStorage.setItem("selectedTheme", theme);
 }
 
-// Load saved theme
-const savedTheme = localStorage.getItem("selectedTheme") || "light";
-applyTheme(savedTheme);
+// Run theme code only if elements exist
+if (theme_toogle && theme_image) {
 
-// Switch theme on click
-theme_toogle.addEventListener("click", () => {
-    const isDark = document.body.classList.contains("dark_theme");
+    // Load saved theme
+    const savedTheme = localStorage.getItem("selectedTheme") || "light";
+    applyTheme(savedTheme);
 
-    if (isDark) {
-        applyTheme("light");
-    } else {
-        applyTheme("dark");
-    }
-});
+    // Switch theme on click
+    theme_toogle.addEventListener("click", () => {
 
-// =========== Filter Options =========
+        const isDark = document.body.classList.contains("dark_theme");
 
-// By Brand Button
-function toggleDropdownBrand() {
-    document.getElementById("dropdown_menu_brand")
-        .classList.toggle("show");
+        if (isDark) {
+            applyTheme("light");
+        } else {
+            applyTheme("dark");
+        }
+
+    });
 }
-
-// Close dropdown when clicking outside
-window.onclick = function(event) {
-    if (!event.target.closest(".filter_options")) {
-        document.getElementById("dropdown_menu_brand")
-            .classList.remove("show");
-    }
-};
-
-// By Price Button
-// By Brand
-function toggleDropdownPrice() {
-    document.getElementById("dropdown_menu_price")
-        .classList.toggle("show");
-}
-
-// Close dropdown when clicking outside
-window.onclick = function(event) {
-    if (!event.target.closest(".filter_options")) {
-        document.getElementById("dropdown_menu_price")
-            .classList.remove("show");
-    }
-};
 
 
 // ======== Free Pop Up Button ========
@@ -83,63 +57,146 @@ const freePopUp = document.getElementById("freePopUp");
 const close1Popup = document.getElementById("close1Popup");
 const freepopup = document.getElementById("freepopup");
 
-// Open popup
-freePopUp.addEventListener("click", () => {
-    freepopup.classList.add("active");
-});
+if (freePopUp && close1Popup && freepopup) {
 
-// Close popup
-close1Popup.addEventListener("click", () => {
-    freepopup.classList.remove("active");
-});
+    // Open popup
+    freePopUp.addEventListener("click", () => {
+        freepopup.classList.add("active");
+    });
 
-// Close when clicking outside
-freepopup.addEventListener("click", (e) => {
-    if (e.target === freepopup) {
+    // Close popup
+    close1Popup.addEventListener("click", () => {
         freepopup.classList.remove("active");
-    }
-});
+    });
+
+    // Close when clicking outside
+    freepopup.addEventListener("click", (e) => {
+        if (e.target === freepopup) {
+            freepopup.classList.remove("active");
+        }
+    });
+
+}
+
 
 // ======== Pro Pop Up Button ========
 const proPopUp = document.getElementById("proPopUp");
 const close2Popup = document.getElementById("close2Popup");
 const propopup = document.getElementById("propopup");
 
-// Open popup
-proPopUp.addEventListener("click", () => {
-    propopup.classList.add("active");
-});
+if (proPopUp && close2Popup && propopup) {
 
-// Close popup
-close2Popup.addEventListener("click", () => {
-    propopup.classList.remove("active");
-});
+    // Open popup
+    proPopUp.addEventListener("click", () => {
+        propopup.classList.add("active");
+    });
 
-// Close when clicking outside
-propopup.addEventListener("click", (e) => {
-    if (e.target === propopup) {
+    // Close popup
+    close2Popup.addEventListener("click", () => {
         propopup.classList.remove("active");
-    }
-});
+    });
+
+    // Close when clicking outside
+    propopup.addEventListener("click", (e) => {
+        if (e.target === propopup) {
+            propopup.classList.remove("active");
+        }
+    });
+
+}
+
 
 // ======== Business Pop Up Button ========
 const busPopUp = document.getElementById("busPopUp");
 const close3Popup = document.getElementById("close3Popup");
 const buspopup = document.getElementById("buspopup");
 
-// Open popup
-busPopUp.addEventListener("click", () => {
-    buspopup.classList.add("active");
-});
+if (busPopUp && close3Popup && buspopup) {
 
-// Close popup
-close3Popup.addEventListener("click", () => {
-    buspopup.classList.remove("active");
-});
+    // Open popup
+    busPopUp.addEventListener("click", () => {
+        buspopup.classList.add("active");
+    });
 
-// Close when clicking outside
-buspopup.addEventListener("click", (e) => {
-    if (e.target === buspopup) {
+    // Close popup
+    close3Popup.addEventListener("click", () => {
         buspopup.classList.remove("active");
-    }
-});
+    });
+
+    // Close when clicking outside
+    buspopup.addEventListener("click", (e) => {
+        if (e.target === buspopup) {
+            buspopup.classList.remove("active");
+        }
+    });
+
+}
+
+
+// ========= Sort By Button ==========
+const reviewCards = document.querySelectorAll(".review_card");
+
+const allButton = document.getElementById("all_button");
+const productButton = document.getElementById("product_button");
+const serviceButton = document.getElementById("service_button");
+
+// Run review filter code only if buttons exist
+if (allButton && productButton && serviceButton) {
+
+    // === All Button ====
+    allButton.addEventListener("click", function () {
+
+        reviewCards.forEach(card => {
+            card.classList.remove("hidden");
+        });
+
+        // Active Button
+        allButton.classList.add("active");
+        productButton.classList.remove("active");
+        serviceButton.classList.remove("active");
+
+    });
+
+
+    // ===== Product Button =====
+    productButton.addEventListener("click", function () {
+
+        reviewCards.forEach(card => {
+
+            if (card.dataset.category === "product") {
+                card.classList.remove("hidden");
+            } else {
+                card.classList.add("hidden");
+            }
+
+        });
+
+        // Active Button
+        productButton.classList.add("active");
+        allButton.classList.remove("active");
+        serviceButton.classList.remove("active");
+
+    });
+
+
+    // ===== Service Button ======
+    serviceButton.addEventListener("click", function () {
+
+        reviewCards.forEach(card => {
+
+            if (card.dataset.category === "service") {
+                card.classList.remove("hidden");
+            } else {
+                card.classList.add("hidden");
+            }
+
+        });
+
+        // Active Button
+        serviceButton.classList.add("active");
+        allButton.classList.remove("active");
+        productButton.classList.remove("active");
+
+    });
+
+}
