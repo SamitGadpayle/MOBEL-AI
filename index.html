@@ -10,6 +10,7 @@
 
     <!-- ======== CSS LINKS ========= -->
     <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="index.css">
 </head>
 <body>
     
@@ -24,11 +25,11 @@
 
             <!-- Navigation Links -->
             <ul class="nav_links">
-                <li><a href="index.html"><i class="fa-solid fa-house"></i>Home</a></li>
+                <li><a href="index.html" class="active"><i class="fa-solid fa-house"></i>Home</a></li>
                 <li><a href="#services"><i class="fa-solid fa-tags"></i>Services</a></li>
                 <li><a href="plans.html"><i class="fa-solid fa-mobile-screen"></i>Plans</a></li>
                 <li><a href="#about"><i class="fa-solid fa-circle-info"></i>About</a></li>
-                <li><a href="reviews.html" class="active"><i class="fa-regular fa-star"></i>Reviews</a></li>
+                <li><a href="reviews.html"><i class="fa-regular fa-star"></i>Reviews</a></li>
                 <li><a href="#contact"><i class="fa-solid fa-phone"></i>Contact</a></li>
             </ul>
 
@@ -46,6 +47,55 @@
     </header>
     <!-- ======== Navbar Ends ======== -->
 
+    <!-- ======== Hero Section ========= -->
+    <section class="hero_section">
+
+        <!-- === Welcome Container ===== -->
+        <div class="welcome_container">
+
+            <!-- User Name -->
+            <div class="user_name">
+                <p class="greeting_name scan-reveal">Good Morning! SAMIT_G</p>
+            </div> 
+
+            <!-- Digital Clock -->
+            <div class="digital_container scan-reveal">
+
+                <!-- Clock -->
+                <div class="clock">
+                    <span id="hrs">00</span>
+                    <span class="colon">:</span>
+                    <span id="mins">00</span>
+                    <span class="colon">:</span>
+                    <span id="sec">00</span>
+                </div> 
+
+                <!-- Small Calender -->
+                <div class="calender">
+
+                    <div class="left_calender">
+                        <p id="date">09</p>
+                        <p id="day">Wednesday</p>
+                    </div>
+
+                    <div class="right_calender">
+                        <p id="month">December</p>
+                        <p id="year">2026</p>
+                    </div>
+
+                </div> 
+
+            </div> 
+
+        </div> 
+
+        <!-- ==== Hero Image ===== -->
+        <div class="hero_image_box">
+            <img src="/assets/MOBEL AI Power, Anywhere.png" alt="Mobel AI" class="hero_image">
+        </div> 
+
+    </section> 
+    <!-- ===== Hero Section Ends ======= -->
 
     <!-- ======== Javascript Link ======= -->
     <script src="script.js"></script> 

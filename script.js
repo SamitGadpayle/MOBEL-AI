@@ -200,3 +200,49 @@ if (allButton && productButton && serviceButton) {
     });
 
 }
+
+
+// ======= Digital Clock =======
+let hrs = document.getElementById("hrs");
+let mins = document.getElementById("mins");
+let sec = document.getElementById("sec");
+
+setInterval(() => {
+    let currentTime = new Date();
+
+    hrs.innerHTML = (currentTime.getHours() < 10 ? "0" : "") + currentTime.getHours();
+    mins.innerHTML = (currentTime.getMinutes() < 10 ? "0" : "") + currentTime.getMinutes();
+    sec.innerHTML = (currentTime.getSeconds() < 10 ? "0" : "") + currentTime.getSeconds();
+}, 1000);
+
+
+// ====== Calender ========
+const date = document.getElementById("date");
+const day = document.getElementById("day");
+const month = document.getElementById("month");
+const year = document.getElementById("year");
+
+const today = new Date();
+
+const weekDays = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+
+const allMonths = ["JAN", "FEB", "MAR", "APR", "MAY", "JUNE", "JULY", "AUG", "SEP", "OCT", "NOV", "DEC"];
+
+date.innerHTML = (today.getDate() < 10 ? "0" : "") + today.getDate();
+day.innerHTML = weekDays[today.getDay()];
+month.innerHTML = allMonths[today.getMonth()];
+year.innerHTML = today.getFullYear();
+
+
+// ==========================================
+// SCANNING ANIMATION ON PAGE RELOAD
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", () => {
+    const scanElements = document.querySelectorAll(".scan-reveal");
+
+    scanElements.forEach((element) => {
+        element.classList.add("scan-active");
+    });
+
+});
